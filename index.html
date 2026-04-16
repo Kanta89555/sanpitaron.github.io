@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ウィトゲンシュタインの哲学</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #212529;
+            --accent-color: #495057;
+            --border-color: #dee2e6;
+            --hover-bg: #e9ecef;
+            --font-serif: 'Times New Roman', 'Noto Serif JP', serif;
+            --font-sans: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-sans);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            margin: 60px 0;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            letter-spacing: 0.1em;
+            margin: 0;
+        }
+
+        .intro {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 10px;
+        }
+
+        /* アコーディオンのスタイル */
+        .accordion-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 24px 10px;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .chapter-number {
+            font-family: var(--font-serif);
+            font-size: 0.8rem;
+            color: #adb5bd;
+            margin-right: 15px;
+        }
+
+        .chapter-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            flex-grow: 1;
+        }
+
+        .icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .active .icon {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+            background-color: #ffffff;
+        }
+
+        .active + .accordion-content {
+            max-height: 1000px; /* 十分な高さ */
+            transition: max-height 0.4s cubic-bezier(1, 0, 1, 0);
+        }
+
+        .inner-text {
+            padding: 20px 30px 40px 30px;
+        }
+
+        .quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.1rem;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 15px;
+            margin-bottom: 20px;
+            color: #343a40;
+        }
+
+        .description {
+            font-size: 1rem;
+            color: #495057;
+        }
+
+        footer {
+            margin-top: 100px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #adb5bd;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ウィトゲンシュタインの哲学</h1>
+        <p class="intro">Ludwig Wittgenstein: From Tractatus to Investigations</p>
+    </header>
+
+    <div id="accordion">
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <span class="chapter-number">01</span>
+                <span class="chapter-title">論理的原子論</span>
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <div class="inner-text">
+                    <div class="quote">「世界は成立している事柄の総体である。」</div>
+                    <div class="description">
+                        前期の主著『論理哲学論考』の冒頭です。世界は「物」の集まりではなく、それらが組み合わさった「事実」の総体であると考えました。複雑な事柄を分解していくと、これ以上分解できない最小単位（論理的原子）に到達するという思想です。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <span class="chapter-number">02</span>
+                <span class="chapter-title">写像理論</span>
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <div class="inner-text">
+                    <div class="quote">「像は論理的な空間における事態の成立および不成立のモデルである。」</div>
+                    <div class="description">
+                        言葉や思想がどのように世界を表すのか。彼は、言語が現実の「写像（モデル）」として機能すると説きました。言葉の構造が事実の構造と一致しているからこそ、私たちは世界を記述できるという考え方です。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <span class="chapter-number">03</span>
+                <span class="chapter-title">語りえぬもの</span>
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <div class="inner-text">
+                    <div class="quote">「語りえぬものについては、沈黙しなければならない。」</div>
+                    <div class="description">
+                        『論考』の有名な結びです。論理的に記述できることには限界があり、倫理、宗教、美、人生の意味といった「神秘的なもの」は言葉の外側にあります。それらは語るのではなく、示されるものなのです。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <span class="chapter-number">04</span>
+                <span class="chapter-title">言語ゲーム</span>
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <div class="inner-text">
+                    <div class="quote">「言葉の意味とは、言語の中でのその使用である。」</div>
+                    <div class="description">
+                        後期の『哲学探究』では、言葉の定義を固定的なものとは考えません。言葉は、特定の文脈（ゲーム）の中で使われることで初めて意味を持ちます。命令する、報告する、冗談を言う、これらすべてが異なる「言語ゲーム」です。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <span class="chapter-number">05</span>
+                <span class="chapter-title">家族的類似</span>
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <div class="inner-text">
+                    <div class="quote">「私たちはこれらの現象に共通な一つのものを見るのではなく、重なり合い、交差する類似性の複雑な網目を見るのである。」</div>
+                    <div class="description">
+                        「ゲーム」という概念に共通する一つの定義はありません。あるものは似ており、別のものはまた別の側面で似ている。親戚同士の顔がどこか似ているように、概念は緩やかな類似性のネットワークによってつながっています。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <span class="chapter-number">06</span>
+                <span class="chapter-title">私的言語の否定</span>
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <div class="inner-text">
+                    <div class="quote">「『正しい』とは、私が正しいと思うことだ、という意味にしかならないだろう。そしてそれは単に、ここでは『正しい』について語ることができない、ということを意味する。」</div>
+                    <div class="description">
+                        自分一人だけにしか理解できない「私的言語」は不可能であると論じました。言葉が意味を持つためには、外部からのチェック（規則）が必要であり、それは公共的な場で行われなければならないからです。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <span class="chapter-number">07</span>
+                <span class="chapter-title">箱の中の甲虫</span>
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <div class="inner-text">
+                    <div class="quote">「箱の中にあるものは、言語ゲームの中では何の役割も持たない。」</div>
+                    <div class="description">
+                        他人の心の中（痛みなど）を「箱の中の甲虫」に例えました。誰も他人の箱の中を覗けませんが、私たちは「痛み」という言葉を共有しています。つまり、言葉の意味は個人の主観的な体験ではなく、使い方のルールに基づいています。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <span class="chapter-number">08</span>
+                <span class="chapter-title">規則に従うこと</span>
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <div class="inner-text">
+                    <div class="quote">「私は盲目的に規則に従う。」</div>
+                    <div class="description">
+                        なぜ私たちは「＋2」という命令に従い続けることができるのか。それは論理的な解釈の連鎖ではなく、私たちがそのような訓練を受け、習慣として行っている「実践」であると結論づけました。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <span class="chapter-number">09</span>
+                <span class="chapter-title">生活形式</span>
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <div class="inner-text">
+                    <div class="quote">「一つの言語を想像するということは、一つの生活形式を想像することである。」</div>
+                    <div class="description">
+                        言語は独立した記号の体系ではなく、私たちの文化、習慣、行動様式（生活形式）の中に深く埋め込まれています。言語を理解することは、そのコミュニティの生き方を理解することと同義です。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <span class="chapter-number">10</span>
+                <span class="chapter-title">哲学の治療的役割</span>
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <div class="inner-text">
+                    <div class="quote">「哲学の目的は、蝿に蝿取瓶から脱出する出口を示すことである。」</div>
+                    <div class="description">
+                        哲学的な問題は、言葉が「休暇に入った（正しく使われていない）」時に生じる混乱（結び目）に過ぎないと考えました。哲学者の仕事は、その言葉を本来の日常的な場所に戻し、混乱を解消する「治療」にあります。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <span class="chapter-number">11</span>
+                <span class="chapter-title">梯子の比喩</span>
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <div class="inner-text">
+                    <div class="quote">「彼は、梯子をのぼりきった後で、その梯子を投げ捨てなければならない。」</div>
+                    <div class="description">
+                        『論考』の最後に記された言葉です。自分の書いた命題を、正しく世界を見るための「梯子」として使い、登りきったらその梯子（論理的命題そのもの）すら不要として捨て去るべきだと説きました。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <span class="chapter-number">12</span>
+                <span class="chapter-title">確実性の問題</span>
+                <span class="icon">+</span>
+            </div>
+            <div class="accordion-content">
+                <div class="inner-text">
+                    <div class="quote">「疑うためには、すでに何らかの確実性を前提にしていなければならない。」</div>
+                    <div class="description">
+                        晩年の考察です。すべてを疑うことはできません。私たちが何かを疑うためには、疑いの対象にならない「蝶番（ちょうつがい）」のような確信が必要です。それは証明されるものではなく、私たちの行動の基礎となるものです。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Philosophy of Wittgenstein Project</p>
+    </footer>
+</div>
+
+<script>
+    document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const currentItem = header.parentElement;
+            const isOpen = header.classList.contains('active');
+
+            // 他のすべてのアコーディオンを閉じる（任意）
+            document.querySelectorAll('.accordion-header').forEach(h => {
+                h.classList.remove('active');
+            });
+
+            // クリックした要素の状態を切り替え
+            if (!isOpen) {
+                header.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
